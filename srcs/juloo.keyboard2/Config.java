@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import juloo.cdict.Cdict;
-import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
@@ -65,14 +63,8 @@ public final class Config extends ConfigPrefs
   public Map<KeyValue, KeyboardData.PreferredPos> extra_keys_param;
   public Map<KeyValue, KeyboardData.PreferredPos> extra_keys_custom;
   public DeviceLocales device_locales = null;
-  public Cdict current_dictionary = null; // Might be 'null'.
-  public Cdict emoji_dictionary = null; // Might be 'null'.
-  public String current_dictionary_name = null; // Internal name for the current dictionary
-  /** Whether to show the dictionary switching button in the candidates view. */
-  public boolean should_show_dictionary_switch = false;
   public IKeyEventHandler handler;
   public boolean orientation_landscape = false;
-  public boolean foldable_unfolded = false;
   public boolean wide_screen = false;
   /** Index in 'layouts' of the currently used layout. See
       [get_current_layout()] and [set_current_layout()]. */
@@ -81,8 +73,7 @@ public final class Config extends ConfigPrefs
   /** Whether to automatically split the layout. */
   public boolean split_layout;
 
-  private Config(SharedPreferences prefs, Resources res,
-      Boolean foldableUnfolded, Dictionaries dicts)
+  private Config(SharedPreferences prefs, Resources res)
   {
     _prefs = prefs;
     editor_config = new EditorConfig();
@@ -92,7 +83,7 @@ public final class Config extends ConfigPrefs
     labelTextSize = 0.33f;
     sublabelTextSize = 0.22f;
     // from prefs
-    refresh(res, foldableUnfolded, dicts);
+    refresh(res);
     // initialized later
     shouldOfferVoiceTyping = false;
     extra_keys_subtype = null;
@@ -101,12 +92,11 @@ public final class Config extends ConfigPrefs
   /*
    ** Reload prefs
    */
-  public void refresh(Resources res, Boolean foldableUnfolded, Dictionaries dicts)
+  public void refresh(Resources res)
   {
     load(_prefs);
     DisplayMetrics dm = res.getDisplayMetrics();
     orientation_landscape = res.getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-    foldable_unfolded = foldableUnfolded;
 
     switch (super.show_numpad)
     {
@@ -115,8 +105,7 @@ public final class Config extends ConfigPrefs
       case Never: show_numpad = false; break;
     }
     int keyboardHeightPercent = (int)oriented(
-        keyboard_height, keyboard_height_landscape,
-        keyboard_height_unfolded, keyboard_height_landscape_unfolded);
+        keyboard_height, keyboard_height_landscape);
     layouts = LayoutsPreference.load_from_preferences(res, _prefs);
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
@@ -127,8 +116,7 @@ public final class Config extends ConfigPrefs
     swipe_dist_px = swipe_dist / 25.f * swipe_scaling;
     slide_step_px = slider_sensitivity / 100.f * swipe_scaling;
     margin_bottom = dip_to_px(dm, oriented(
-          margin_bottom_portrait, margin_bottom_landscape,
-          margin_bottom_portrait_unfolded, margin_bottom_landscape_unfolded));
+          margin_bottom_portrait, margin_bottom_landscape));
     key_vertical_margin_ratio = dip_to_px(dm, key_vertical_margin) / 100;
     key_horizontal_margin_ratio = dip_to_px(dm, key_horizontal_margin) / 100;
     // Label brightness is used as the alpha channel
@@ -147,8 +135,7 @@ public final class Config extends ConfigPrefs
     float base_height = Math.min(dm.heightPixels, dm.widthPixels * 16.f / 9.f);
     keyboard_rows_height_pixels = (int)(base_height * keyboardHeightPercent / 395);
     horizontal_margin = dip_to_px(dm, oriented(
-          horizontal_margin_portrait, horizontal_margin_landscape,
-          horizontal_margin_portrait_unfolded, horizontal_margin_landscape_unfolded));
+          horizontal_margin_portrait, horizontal_margin_landscape));
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
@@ -199,11 +186,8 @@ public final class Config extends ConfigPrefs
   }
 
   /** Select the value matching the orientation and the fold state. */
-  private float oriented(float port, float land, float port_unfolded,
-      float land_unfolded)
+  private float oriented(float port, float land)
   {
-    if (foldable_unfolded)
-      return orientation_landscape ? land_unfolded : port_unfolded;
     return orientation_landscape ? land : port;
   }
 
@@ -212,27 +196,18 @@ public final class Config extends ConfigPrefs
     int night_mode = res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
     switch (theme_name)
     {
+      case "white": return R.style.White;
       case "light": return R.style.Light;
+      case "dark": return R.style.Dark;
       case "black": return R.style.Black;
       case "altblack": return R.style.AltBlack;
-      case "dark": return R.style.Dark;
-      case "white": return R.style.White;
-      case "epaper": return R.style.ePaper;
-      case "desert": return R.style.Desert;
-      case "jungle": return R.style.Jungle;
       case "monetlight": return R.style.MonetLight;
       case "monetdark": return R.style.MonetDark;
       case "monet":
         if ((night_mode & Configuration.UI_MODE_NIGHT_NO) != 0)
           return R.style.MonetLight;
         return R.style.MonetDark;
-      case "rosepine": return R.style.RosePine;
-      case "everforestlight": return R.style.EverforestLight;
-      case "cobalt": return R.style.Cobalt;
-      case "pine": return R.style.Pine;
       case "epaperblack": return R.style.ePaperBlack;
-      case "dracula": return R.style.Dracula;
-      case "gradientpurplepink": return R.style.GradientPurplePink;
       default:
       case "system":
         if ((night_mode & Configuration.UI_MODE_NIGHT_NO) != 0)
@@ -243,11 +218,10 @@ public final class Config extends ConfigPrefs
 
   private static Config _globalConfig = null;
 
-  public static void initGlobalConfig(SharedPreferences prefs, Resources res,
-      Boolean foldableUnfolded, Dictionaries dicts)
+  public static void initGlobalConfig(SharedPreferences prefs, Resources res)
   {
     migrate(prefs);
-    _globalConfig = new Config(prefs, res, foldableUnfolded, dicts);
+    _globalConfig = new Config(prefs, res);
     LayoutModifier.init(_globalConfig, res);
   }
 
@@ -266,7 +240,6 @@ public final class Config extends ConfigPrefs
     public void key_down(KeyValue value, boolean is_swipe);
     public void key_up(KeyValue value, Pointers.Modifiers mods);
     public void mods_changed(Pointers.Modifiers mods);
-    public void suggestion_entered(String text);
   }
 
   /** Config migrations. */
@@ -278,7 +251,6 @@ public final class Config extends ConfigPrefs
     int saved_version = prefs.getInt("version", CONFIG_VERSION);
     if (saved_version == CONFIG_VERSION)
       return;
-    Logs.debug_config_migration(saved_version, CONFIG_VERSION);
     SharedPreferences.Editor e = prefs.edit();
     e.putInt("version", CONFIG_VERSION);
     switch (saved_version)
@@ -315,12 +287,8 @@ public final class Config extends ConfigPrefs
       case 5:
         migrate_to_int(prefs, e, "margin_bottom_portrait");
         migrate_to_int(prefs, e, "margin_bottom_landscape");
-        migrate_to_int(prefs, e, "margin_bottom_portrait_unfolded");
-        migrate_to_int(prefs, e, "margin_bottom_landscape_unfolded");
         migrate_to_int(prefs, e, "horizontal_margin_portrait");
         migrate_to_int(prefs, e, "horizontal_margin_landscape");
-        migrate_to_int(prefs, e, "horizontal_margin_portrait_unfolded");
-        migrate_to_int(prefs, e, "horizontal_margin_landscape_unfolded");
         migrate_to_float(prefs, e, "key_vertical_margin");
         migrate_to_float(prefs, e, "key_horizontal_margin");
         migrate_to_float(prefs, e, "custom_border_line_width");

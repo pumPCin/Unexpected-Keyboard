@@ -9,9 +9,7 @@ public class ConfigPrefs
   public Show_numpad show_numpad;
   public Numpad_layout numpad_layout;
   public Split_layout split_layout;
-  public boolean suggestions;
   public boolean space_bar_auto_complete;
-  public boolean suggestions_add_space;
   public float swipe_dist;
   public int circle_sensitivity;
   public float slider_sensitivity;
@@ -32,16 +30,10 @@ public class ConfigPrefs
   public int key_activated_opacity;
   public int margin_bottom_portrait;
   public int margin_bottom_landscape;
-  public int margin_bottom_portrait_unfolded;
-  public int margin_bottom_landscape_unfolded;
   public int keyboard_height;
   public int keyboard_height_landscape;
-  public int keyboard_height_unfolded;
-  public int keyboard_height_landscape_unfolded;
   public int horizontal_margin_portrait;
   public int horizontal_margin_landscape;
-  public int horizontal_margin_portrait_unfolded;
-  public int horizontal_margin_landscape_unfolded;
   public float character_size;
   public float key_vertical_margin;
   public float key_horizontal_margin;
@@ -56,9 +48,7 @@ public class ConfigPrefs
     show_numpad = Show_numpad.of_string(prefs.getString("show_numpad", "never"), Show_numpad.Never);
     numpad_layout = Numpad_layout.of_string(prefs.getString("numpad_layout", "high_first"), Numpad_layout.High_first);
     split_layout = Split_layout.of_string(prefs.getString("split_layout", "wide"), Split_layout.Wide);
-    suggestions = prefs.getBoolean("suggestions", true);
     space_bar_auto_complete = prefs.getBoolean("space_bar_auto_complete", false);
-    suggestions_add_space = prefs.getBoolean("suggestions_add_space", true);
     swipe_dist = float_of_string(prefs.getString("swipe_dist", "15"), 15.0f);
     circle_sensitivity = int_of_string(prefs.getString("circle_sensitivity", "2"), 2);
     slider_sensitivity = float_of_string(prefs.getString("slider_sensitivity", "30"), 30.0f);
@@ -79,16 +69,10 @@ public class ConfigPrefs
     key_activated_opacity = prefs.getInt("key_activated_opacity", 100);
     margin_bottom_portrait = prefs.getInt("margin_bottom_portrait", 7);
     margin_bottom_landscape = prefs.getInt("margin_bottom_landscape", 3);
-    margin_bottom_portrait_unfolded = prefs.getInt("margin_bottom_portrait_unfolded", 7);
-    margin_bottom_landscape_unfolded = prefs.getInt("margin_bottom_landscape_unfolded", 3);
     keyboard_height = prefs.getInt("keyboard_height", 35);
     keyboard_height_landscape = prefs.getInt("keyboard_height_landscape", 50);
-    keyboard_height_unfolded = prefs.getInt("keyboard_height_unfolded", 35);
-    keyboard_height_landscape_unfolded = prefs.getInt("keyboard_height_landscape_unfolded", 50);
     horizontal_margin_portrait = prefs.getInt("horizontal_margin_portrait", 3);
     horizontal_margin_landscape = prefs.getInt("horizontal_margin_landscape", 28);
-    horizontal_margin_portrait_unfolded = prefs.getInt("horizontal_margin_portrait_unfolded", 3);
-    horizontal_margin_landscape_unfolded = prefs.getInt("horizontal_margin_landscape_unfolded", 28);
     character_size = prefs.getFloat("character_size", 1.15f);
     key_vertical_margin = prefs.getFloat("key_vertical_margin", 1.5f);
     key_horizontal_margin = prefs.getFloat("key_horizontal_margin", 2.0f);
@@ -223,12 +207,12 @@ public class ConfigPrefs
   static float float_of_string(String s, float def)
   {
     try { return Float.parseFloat(s); }
-    catch (Exception _e) { return def; }
+    catch (Exception ignored) { return def; }
   }
 
   static int int_of_string(String s, int def)
   {
     try { return Integer.parseInt(s); }
-    catch (Exception _e) { return def; }
+    catch (Exception ignored) { return def; }
   }
 }

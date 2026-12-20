@@ -82,9 +82,8 @@ public abstract class JsonListPreference<E> extends PreferenceGroup
         l.add(serializer.load_item(arr.get(i)));
       return l;
     }
-    catch (Exception e)
+    catch (Exception ignored)
     {
-      Logs.exn("load_from_string", e);
       return null;
     }
   }
@@ -100,10 +99,7 @@ public abstract class JsonListPreference<E> extends PreferenceGroup
       {
         serialized_items.add(serializer.save_item(it));
       }
-      catch (JSONException e)
-      {
-        Logs.exn("save_to_string", e);
-      }
+      catch (JSONException ignored) {}
     }
     return (new JSONArray(serialized_items)).toString();
   }

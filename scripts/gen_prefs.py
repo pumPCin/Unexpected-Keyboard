@@ -40,17 +40,6 @@ def preferences():
       ], title="pref_split_layout"),
     ]),
 
-    Category("pref_category_suggestions", [
-      Bool("suggestions", True, title="pref_suggestions_title",
-           summary="@string/pref_suggestions_summary"),
-      Bool("space_bar_auto_complete", False,
-           title="pref_space_bar_auto_complete_title",
-           summary="@string/pref_space_bar_auto_complete_summary"),
-      Bool("suggestions_add_space", True,
-           title="pref_suggestions_add_space_title",
-           summary="@string/pref_suggestions_add_space_summary"),
-    ]),
-
     Category("pref_category_typing", [
       One_of("swipe_dist", [
         ("5", "pref_swipe_dist_e_very_short"),
@@ -141,30 +130,18 @@ def preferences():
             title="pref_portrait", summary="%sdp"),
         Int("margin_bottom_landscape", 3, 0, 120,
             title="pref_landscape", summary="%sdp"),
-        Int("margin_bottom_portrait_unfolded", 7, 0, 250,
-            title="pref_portrait_unfolded", summary="%sdp"),
-        Int("margin_bottom_landscape_unfolded", 3, 0, 250,
-            title="pref_landscape_unfolded", summary="%sdp"),
       ]),
       Screen("pref_keyboard_height_title", [
         Int("keyboard_height", 35, 10, 100,
             title="pref_portrait", summary="%s%%"),
         Int("keyboard_height_landscape", 50, 20, 65,
             title="pref_landscape", summary="%s%%"),
-        Int("keyboard_height_unfolded", 35, 10, 50,
-            title="pref_portrait_unfolded", summary="%s%%"),
-        Int("keyboard_height_landscape_unfolded", 50, 20, 65,
-            title="pref_landscape_unfolded", summary="%s%%"),
       ]),
       Screen("pref_horizontal_margin_title", [
         Int("horizontal_margin_portrait", 3, 0, 30,
             title="pref_portrait", summary="%sdp"),
         Int("horizontal_margin_landscape", 28, 0, 200,
             title="pref_landscape", summary="%sdp"),
-        Int("horizontal_margin_portrait_unfolded", 3, 0, 30,
-            title="pref_portrait_unfolded", summary="%sdp"),
-        Int("horizontal_margin_landscape_unfolded", 28, 0, 200,
-            title="pref_landscape_unfolded", summary="%sdp"),
       ]),
       Float("character_size", 1.15, 0.75, 1.5,
             title="pref_character_size_title",

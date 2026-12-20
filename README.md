@@ -8,10 +8,6 @@ See [keepandroidopen.org](https://keepandroidopen.org/) and the [F-Droid blog](h
 
 ---
 
-<p align="center">
-<img src="./logo.hex.svg" alt="logo" width="250"/>
-</p>
-
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
      alt="Get it on F-Droid"
      height="80">](https://f-droid.org/packages/juloo.keyboard2/)
@@ -28,7 +24,7 @@ The main feature is that you can type more characters by swiping the keys toward
 This application was originally designed for programmers using Termux.
 Now perfect for everyday use.
 
-This application contains no ads and is open source.
+This application contains no ads, doesn't make any network requests and is open source.
 
 Usage: to apply the symbols located in the corners of each key, slide your finger in the direction of the symbols. For example, the Settings are opened by sliding in the left down corner.
 
@@ -46,9 +42,3 @@ Improve the application translations [using Weblate](https://hosted.weblate.org/
 
 For instructions on building the application, see
 [Contributing](CONTRIBUTING.md).
-
-## Acknowledgement
-
-The spell checking feature has been funded through through [NGI Mobifree Fund](https://nlnet.nl/mobifree), a fund established by [NLnet](https://nlnet.nl) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu) program. Learn more at the [NLnet project page](https://nlnet.nl/project/UnexpectedKeyboard).
-
-[<img src="https://nlnet.nl/logo/banner.png" alt="NLnet foundation logo" width="20%" />](https://nlnet.nl)

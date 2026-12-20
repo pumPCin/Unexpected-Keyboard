@@ -312,13 +312,5 @@ public final class ComposeKeyData
   public static final int accent_trema = 1362;
   public static final int compose = 1460;
   public static final int fn = 7897;
-  public static final int numpad_bengali = 8488;
-  public static final int numpad_devanagari = 8509;
-  public static final int numpad_gujarati = 8530;
-  public static final int numpad_hindu = 8551;
-  public static final int numpad_kannada = 8572;
-  public static final int numpad_persian = 8593;
-  public static final int numpad_tamil = 8614;
   public static final int shift = 8635;
-  public static final int substitutions = 8867;
 }
